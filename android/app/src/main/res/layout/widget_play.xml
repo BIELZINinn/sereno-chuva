@@ -32,7 +32,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Último mix"
+            android:text="Sua última noite"
             android:textColor="#8B9BB0"
             android:textSize="12sp" />
     </LinearLayout>
@@ -46,7 +46,7 @@
         android:paddingTop="8dp"
         android:paddingRight="14dp"
         android:paddingBottom="8dp"
-        android:text="Play"
+        android:text="Tocar"
         android:textColor="#0B1420"
         android:textSize="13sp"
         android:textStyle="bold" />

@@ -3,241 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#070b12" />
+  <meta name="theme-color" content="#0a0c1a" />
   <meta name="color-scheme" content="dark" />
-  <meta name="description" content="Sereno — chuva, trovões e noites calmas para pegar no sono." />
-  <meta name="application-name" content="Sereno" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Sereno" />
-  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Sereno — uma janela para a noite. Chuva, trovões e sono tranquilo." />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-48.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png" />
-  <link rel="apple-touch-startup-image" href="assets/splash-1080x1920.png" />
   <title>Sereno</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div id="splash">
-    <div class="splash-art" aria-hidden="true">
-      <div class="splash-glow"></div>
-      <div class="splash-stars"></div>
-      <div class="splash-moon"></div>
-      <div class="splash-cloud splash-cloud-a"></div>
-      <div class="splash-cloud splash-cloud-b"></div>
-      <div class="splash-rain"></div>
-      <div class="splash-flash"></div>
-      <div class="splash-window">
-        <span class="splash-bar-h"></span>
-        <span class="splash-bar-v"></span>
-      </div>
-      <div class="splash-sill"></div>
-    </div>
-    <div class="splash-brand">
-      <img src="assets/icons/icon-192.png" alt="Sereno" width="72" height="72" />
-      <h1>Sereno</h1>
-      <p>chuva para dormir</p>
-    </div>
+<body data-view="janela">
+  <div id="intro" aria-hidden="true">
+    <div class="intro-drop"></div>
+    <i></i><i></i><i></i>
+    <p>Sereno</p>
   </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="shade" aria-hidden="true"></div>
 
-  <canvas id="rain-canvas"></canvas>
-  <div id="lightning"></div>
-  <div id="vignette"></div>
-  <div id="mist"></div>
-
-  <main id="app">
-    <header class="hero">
-      <img class="brand-mark" src="assets/icons/icon-192.png" alt="" width="56" height="56" />
-      <p class="kicker">sons para o sono</p>
-      <h1>Sereno</h1>
-      <p class="tagline">Chuva, trovões e noites calmas. Misture o clima perfeito para pegar no sono.</p>
+  <!-- JANELA -->
+  <section class="view" id="view-janela">
+    <header class="top">
+      <div>
+        <p class="eyebrow" id="greeting">Boa noite</p>
+        <h1 id="place-name">Quarto</h1>
+        <p class="sub" id="place-desc"></p>
+      </div>
+      <div class="top-actions">
+        <button class="round" id="save-btn" aria-label="Guardar esta noite">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.500 2.8C19.500 15.4 12 20 12 20z"/></svg>
+        </button>
+        <button class="round" id="lamp-btn" aria-label="Luz de abajur">
+          <svg viewBox="0 0 24 24"><path d="M8 4h8l3 8H5zM12 12v7M8 20h8"/></svg>
+        </button>
+      </div>
     </header>
 
-    <section class="scenes" aria-label="Cenas">
-      <div class="section-label">Telas animadas</div>
-      <div class="scene-row" id="scene-row"></div>
-    </section>
-
-    <section class="presets" aria-label="Combinações">
-      <div class="section-head">
-        <div class="section-label">Combinações</div>
-        <button class="text-btn" id="save-mix" type="button">Salvar mix</button>
+    <div class="console">
+      <div class="weather">
+        <label class="knob">
+          <span class="knob-name">Chuva</span>
+          <input type="range" data-weather="rain" min="0" max="100" />
+          <output data-word="rain"></output>
+        </label>
+        <label class="knob">
+          <span class="knob-name">Trovões</span>
+          <input type="range" data-weather="thunder" min="0" max="100" />
+          <output data-word="thunder"></output>
+        </label>
+        <label class="knob">
+          <span class="knob-name">Vento</span>
+          <input type="range" data-weather="wind" min="0" max="100" />
+          <output data-word="wind"></output>
+        </label>
       </div>
-      <div class="preset-row" id="preset-row"></div>
-    </section>
-
-    <section class="mixer" aria-label="Sons">
-      <div class="section-label">Misture os sons</div>
-      <div class="group-row" id="group-row"></div>
-      <div class="sound-grid" id="sound-grid"></div>
-    </section>
-  </main>
-
-  <footer class="dock">
-    <div class="dock-inner">
-      <button class="play-btn" id="play-btn" aria-label="Reproduzir">
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
-      </button>
-
-      <div class="dock-meta">
-        <div class="now-playing" id="now-playing">Toque para começar a chuva</div>
-        <div class="master-wrap">
-          <span class="master-label">Geral</span>
-          <input type="range" id="master" min="0" max="100" value="72" />
-        </div>
-      </div>
-
-      <div class="dock-actions">
-        <button class="chip-btn" id="timer-btn" aria-label="Temporizador">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>
-          <span id="timer-label">Timer</span>
+      <div class="actions">
+        <button class="play" id="play-btn" aria-label="Tocar">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.1v13.8L19 12z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/></svg>
         </button>
-        <button class="chip-btn" id="bg-btn" aria-label="Segundo plano">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-          <span id="bg-label">Fundo</span>
-        </button>
-        <button class="chip-btn" id="more-btn" aria-label="Mais">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
-          <span>Mais</span>
+        <button class="primary" id="sleep-btn">
+          <svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+          <span id="sleep-btn-label">Vou dormir</span>
         </button>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <div class="timer-sheet" id="timer-sheet" hidden>
-    <div class="timer-card">
-      <div class="sheet-handle"></div>
-      <p>Desligar após</p>
-      <div class="timer-grid" id="timer-grid"></div>
-      <div class="until-row">
-        <label for="until-time">Ou até este horário</label>
-        <div class="until-controls">
-          <input type="time" id="until-time" />
-          <button class="timer-opt until-go" id="until-go">Até lá</button>
-        </div>
+  <!-- LUGARES -->
+  <section class="view page" id="view-lugares">
+    <h2>Onde você quer dormir?</h2>
+    <p class="lead">Cada lugar muda o desenho e o jeito que a chuva bate.</p>
+    <div class="places" id="places"></div>
+    <h3>Minhas noites</h3>
+    <div id="saved" class="list"></div>
+  </section>
+
+  <!-- SONS -->
+  <section class="view page" id="view-sons">
+    <h2>Detalhes da noite</h2>
+    <p class="lead">Toque para colocar na cena. Arraste para dosar.</p>
+    <div class="sounds" id="sounds"></div>
+    <h3>Ajuste geral</h3>
+    <div class="card">
+      <label class="row-slider">Volume <input type="range" id="volume" min="0" max="100" /></label>
+      <label class="row-slider">Tom <input type="range" id="tone" min="0" max="100" /></label>
+      <div class="scale"><span>abafado</span><span>claro</span></div>
+      <div class="opt">
+        <span><strong>Animações</strong><small>Desligue para poupar bateria</small></span>
+        <button class="switch" id="motion-switch" role="switch" aria-label="Animações"></button>
       </div>
-      <div class="fade-row">
-        <span>Fade final</span>
-        <div class="fade-opts" id="fade-opts">
-          <button class="mini" data-fade="0">Off</button>
-          <button class="mini active" data-fade="60000">1 min</button>
-          <button class="mini" data-fade="300000">5 min</button>
-          <button class="mini" data-fade="600000">10 min</button>
-        </div>
+    </div>
+    <button class="text-btn" id="clear-details">Tirar todos os detalhes</button>
+  </section>
+
+  <!-- NOITE -->
+  <section class="view page" id="view-noite">
+    <h2>Seu sono</h2>
+    <div class="card stats">
+      <div><strong id="stat-avg">–</strong><span>média por noite</span></div>
+      <div><strong id="stat-count">0</strong><span>noites na semana</span></div>
+      <div><strong id="stat-streak">0</strong><span>seguidas</span></div>
+    </div>
+    <div class="card">
+      <div class="chart" id="chart" role="img" aria-label="Horas dormidas nos últimos 7 dias"></div>
+      <p class="hint" id="chart-hint"></p>
+    </div>
+    <h3>Sua janela</h3>
+    <div class="card">
+      <p class="hint" id="gifts-hint"></p>
+      <ul class="gifts" id="gifts"></ul>
+    </div>
+    <h3>Antes de dormir</h3>
+    <button class="card tile" id="breathe-btn">
+      <span class="tile-dot"></span>
+      <span><strong>Respiração 4-7-8</strong><small>Um minuto e pouco para desacelerar</small></span>
+    </button>
+    <h3>Hora de dormir por voz</h3>
+    <div class="card">
+      <label class="field" for="bed-preset">Quando eu pedir, tocar</label>
+      <select id="bed-preset"></select>
+      <p class="hint">Usa o tempo e as opções que você escolheu em “Vou dormir”.</p>
+      <button class="primary wide" id="bed-test">Testar agora</button>
+      <details class="how">
+        <summary>Como ligar ao “OK Google”</summary>
+        <ol>
+          <li>Diga <strong>“OK Google, abrir Hora de Dormir”</strong>.</li>
+          <li>Para falar só <strong>“hora de dormir”</strong>: no app Google Home, crie uma automação com essa frase e a ação “abrir Hora de Dormir”.</li>
+          <li>Em celular Samsung: Modos e Rotinas → nova rotina → Abrir app → Hora de Dormir.</li>
+        </ol>
+      </details>
+    </div>
+    <h3>Despertador</h3>
+    <div class="card">
+      <div class="line">
+        <input type="time" id="alarm-time" />
+        <button class="switch" id="alarm-switch" role="switch" aria-checked="false" aria-label="Despertador"></button>
       </div>
-      <button class="ghost" id="timer-cancel">Continuar a noite toda</button>
+      <p class="hint" id="alarm-hint"></p>
+    </div>
+  </section>
+
+  <div class="mini" id="mini">
+    <button class="play small" id="mini-play" aria-label="Tocar">
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.1v13.8L19 12z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/></svg>
+    </button>
+    <span id="mini-text"></span>
+    <button class="mini-sleep" id="mini-sleep">Vou dormir</button>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="janela" class="on">
+      <svg viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11zM12 3v18M5 13h14"/></svg><span>Janela</span>
+    </button>
+    <button data-view="lugares">
+      <svg viewBox="0 0 24 24"><path d="M3 19 9.500 8l4 6.500 2.500-3.500 5 8z"/><circle cx="17" cy="6" r="1.8"/></svg><span>Lugares</span>
+    </button>
+    <button data-view="sons">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg><span>Sons</span>
+    </button>
+    <button data-view="noite">
+      <svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><span>Noite</span>
+    </button>
+  </nav>
+
+  <!-- folha: preparar a noite -->
+  <div class="sheet" id="sleep-sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-label="Preparar a noite">
+      <h2>Preparar a noite</h2>
+      <p class="label">A chuva desliga em</p>
+      <div class="chips" id="dur-chips">
+        <button data-min="15">15 min</button>
+        <button data-min="30">30 min</button>
+        <button data-min="45">45 min</button>
+        <button data-min="60">1 hora</button>
+        <button data-min="120">2 horas</button>
+        <button data-min="0">Não desliga</button>
+      </div>
+      <p class="hint">O volume vai baixando sozinho e some de mansinho no final.</p>
+
+      <div class="opt">
+        <span><strong>Trovões dormem primeiro</strong><small>Param antes, para não te acordar</small></span>
+        <button class="switch" data-pref="thunderFirst" role="switch" aria-label="Trovões dormem primeiro"></button>
+      </div>
+      <div class="opt">
+        <span><strong>Sacudir para continuar</strong><small>Quando a chuva estiver sumindo, sacuda e ganhe 15 min</small></span>
+        <button class="switch" data-pref="shake" role="switch" aria-label="Sacudir para continuar"></button>
+      </div>
+      <div class="opt">
+        <span><strong>Respirar antes</strong><small>Respiração 4-7-8 guiada</small></span>
+        <button class="switch" data-pref="breathe" role="switch" aria-label="Respirar antes"></button>
+      </div>
+      <div class="opt">
+        <span><strong>Acordar com o amanhecer</strong><small>Passarinhos e a tela clareando</small></span>
+        <button class="switch" data-pref="wake" role="switch" aria-label="Acordar com o amanhecer"></button>
+      </div>
+      <div class="wake-time" id="sheet-wake-row">
+        <label for="sheet-wake">Acordar às</label>
+        <input type="time" id="sheet-wake" />
+      </div>
+      <button class="primary wide" id="begin-night">Boa noite</button>
     </div>
   </div>
 
-  <div class="timer-sheet" id="more-sheet" hidden>
-    <div class="timer-card more-card">
-      <div class="sheet-handle"></div>
-      <div class="more-tabs" id="more-tabs">
-        <button class="more-tab active" data-tab="night">Noite</button>
-        <button class="more-tab" data-tab="tone">Tom</button>
-        <button class="more-tab" data-tab="mix">Mix</button>
-      </div>
+  <!-- folha: guardar -->
+  <div class="sheet" id="save-sheet" hidden>
+    <form class="sheet-card" id="save-form">
+      <h2>Guardar esta noite</h2>
+      <p class="hint">Lugar, clima e detalhes ficam salvos em “Lugares”.</p>
+      <input type="text" id="save-name" maxlength="28" placeholder="Nome (ex.: Chuva da vovó)" autocomplete="off" />
+      <button class="primary wide" type="submit">Guardar</button>
+    </form>
+  </div>
 
-      <div class="tab-pane" id="tab-night">
-        <p class="pane-title">Despertar</p>
-        <div class="until-controls">
-          <input type="time" id="alarm-time" value="07:00" />
-          <button class="timer-opt" id="alarm-on">Ligar</button>
-        </div>
-        <div class="fade-row">
-          <span>Subir em</span>
-          <div class="fade-opts" id="alarm-fade">
-            <button class="mini" data-af="30000">30s</button>
-            <button class="mini active" data-af="60000">1 min</button>
-            <button class="mini" data-af="180000">3 min</button>
-            <button class="mini" data-af="300000">5 min</button>
-          </div>
-        </div>
-        <p class="hint" id="alarm-hint">Desliga a noite e acorda com chuva suave.</p>
-        <button class="ghost" id="alarm-off">Cancelar despertar</button>
-        <div class="divider"></div>
-        <p class="pane-title">Volume da noite</p>
-        <div class="fade-row">
-          <span>Descer em</span>
-          <div class="fade-opts" id="ramp-opts">
-            <button class="mini" data-ramp="0">Off</button>
-            <button class="mini" data-ramp="30">30 min</button>
-            <button class="mini active" data-ramp="60">1 h</button>
-            <button class="mini" data-ramp="120">2 h</button>
-          </div>
-        </div>
-        <p class="hint">Baixa sozinho até 40% para não acordar no meio da noite.</p>
-        <div class="toggle-row">
-          <span>Travar tela ambiente</span>
-          <button class="switch" id="lock-btn" aria-pressed="false"></button>
-        </div>
-        <p class="hint">No modo ambiente, segure 2s para voltar. Evita toques acidentais.</p>
-        <div class="toggle-row">
-          <span>Modo noite</span>
-          <button class="switch" id="dim-btn" aria-pressed="false"></button>
-        </div>
-      </div>
+  <!-- respiração -->
+  <div class="full" id="breathe" hidden>
+    <div class="orb" id="orb"><span id="breathe-count"></span></div>
+    <p class="breathe-word" id="breathe-word"></p>
+    <p class="hint" id="breathe-round"></p>
+    <button class="text-btn" id="breathe-skip">Pular</button>
+  </div>
 
-      <div class="tab-pane" id="tab-tone" hidden>
-        <p class="pane-title">Equalizador</p>
-        <label class="eq-label">Grave <span id="eq-low-val">0</span></label>
-        <input type="range" id="eq-low" min="-8" max="8" value="0" />
-        <label class="eq-label">Agudo <span id="eq-high-val">0</span></label>
-        <input type="range" id="eq-high" min="-8" max="8" value="0" />
-        <div class="divider"></div>
-        <p class="pane-title">Espaço</p>
-        <label class="eq-label">Estéreo <span id="stereo-val">40%</span></label>
-        <input type="range" id="stereo" min="0" max="100" value="40" />
-        <p class="hint">Chuva de um lado, trovão mais longe. Use fones.</p>
-        <div class="toggle-row">
-          <span>Áudio 9D</span>
-          <button class="switch" id="nined-btn" aria-pressed="false"></button>
-        </div>
-        <p class="hint">Envolve a cabeça. Melhor com fones. O som gira devagar à volta.</p>
-        <div class="toggle-row">
-          <span>Tempestade viva</span>
-          <button class="switch" id="living-btn" aria-pressed="false"></button>
-        </div>
-        <p class="hint">A chuva e os trovões sobem e descem sozinhos.</p>
-      </div>
+  <!-- tela da noite -->
+  <div class="full" id="night" hidden>
+    <div class="night-inner" id="night-inner">
+      <p class="night-clock" id="night-clock">00:00</p>
+      <p class="night-line" id="night-line"></p>
+      <p class="night-line dim" id="night-alarm"></p>
+    </div>
+    <div class="night-actions">
+      <button class="night-btn big" id="midnight-btn">Acordei de madrugada<small>chuva baixinha por 15 minutos</small></button>
+      <button class="night-btn" id="night-lamp">Luz de abajur</button>
+    </div>
+    <button class="hold" id="hold"><i></i><span>Segure para levantar</span></button>
+  </div>
 
-      <div class="tab-pane" id="tab-mix" hidden>
-        <p class="pane-title">Partilhar</p>
-        <div class="row-btns">
-          <button class="timer-opt" id="share-mix">Copiar link</button>
-          <button class="timer-opt" id="save-mix-sheet">Salvar mix</button>
-        </div>
-        <p class="pane-title">Recentes</p>
-        <div id="history-list" class="history-list"></div>
-        <div class="divider"></div>
-        <p class="pane-title">Conta simples</p>
-        <p class="hint">Gere um link da conta e abra no outro aparelho. Restaura favoritos, mixes e o tom.</p>
-        <div class="until-controls">
-          <input type="text" id="sync-code" maxlength="8" autocapitalize="characters" placeholder="ABC123" />
-          <button class="timer-opt" id="sync-apply">Usar</button>
-        </div>
-        <button class="ghost" id="sync-new">Copiar link da conta</button>
-        <p class="hint" id="sync-hint"></p>
+  <!-- abajur -->
+  <div class="full" id="lamp" hidden>
+    <div class="lamp-light" id="lamp-light"></div>
+    <p class="lamp-hint">Arraste para cima ou para baixo.<br />A luz apaga sozinha em <span id="lamp-left">15 min</span>.</p>
+    <button class="night-btn" id="lamp-off">Apagar</button>
+  </div>
+
+  <!-- amanhecer -->
+  <div class="full" id="dawn" hidden>
+    <div class="sun"></div>
+    <p class="night-clock" id="dawn-clock">07:00</p>
+    <h2>Bom dia</h2>
+    <button class="primary" id="dawn-ok">Acordei</button>
+    <button class="text-btn" id="dawn-snooze">Mais 10 minutinhos</button>
+  </div>
+
+  <!-- como dormiu -->
+  <div class="sheet" id="mood-sheet" hidden>
+    <div class="sheet-card">
+      <h2>Como você dormiu?</h2>
+      <p class="hint" id="mood-hint"></p>
+      <div class="moods" id="moods">
+        <button data-mood="1"><b>😫</b>Mal</button>
+        <button data-mood="2"><b>😐</b>Mais ou menos</button>
+        <button data-mood="3"><b>😌</b>Bem</button>
       </div>
     </div>
   </div>
 
-  <div id="ambient-hit"></div>
-  <div id="wake-banner" hidden>
-    <p>Hora de acordar</p>
-    <button id="wake-ok">Estou acordado</button>
-  </div>
-  <button id="install-btn" hidden>Instalar Sereno</button>
-  <audio id="keepalive" loop playsinline></audio>
+  <div class="toast" id="toast" role="status"></div>
 
+  <script src="js/synth.js"></script>
   <script src="js/audio.js"></script>
-  <script src="js/visual.js"></script>
+  <script src="js/scene.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

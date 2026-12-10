@@ -1,16 +1,11 @@
 # Sereno — APK Android
 
-**Sereno** — chuva para dormir.
-
 - Pacote: `app.sereno.chuva`
-- Versao: 1.0.5
-- Min SDK: 24 (Android 7)
+- Versão: 2.2.0
+- Android 7 ou mais novo
 - Arquivo: `Sereno.apk`
 
 ## Instalar
 
-1. Copie `Sereno.apk` para o celular.
-2. Abra o arquivo e permita instalar de fontes desconhecidas.
-3. Abra **Sereno** na gaveta de apps.
-
-O som continua com a tela bloqueada. Use o timer para desligar a noite.
+1. Se já tiver a versão 1.x, desinstale antes (a assinatura mudou).
+2. Copie `Sereno.apk` para o celular, abra e permita instalar de fontes desconhecidas.

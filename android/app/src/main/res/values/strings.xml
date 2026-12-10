@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sereno</string>
-    <string name="widget_desc">Play do último mix de chuva</string>
+    <string name="bedtime">Hora de Dormir</string>
+    <string name="widget_desc">Toca a sua última noite de chuva</string>
 </resources>

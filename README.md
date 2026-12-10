@@ -1,26 +1,40 @@
 # Sereno
 
-Chuva, trovões e noites calmas para pegar no sono.
+Uma janela para a noite: chuva, trovões e sono tranquilo.
 
-App mobile de sons para dormir: misture chuva, tempestade, raios, telhado, lareira e mais. Tem timer até um horário, fade e modo segundo plano.
+## O que faz
+
+- **Janela** — um cenário animado que acompanha o som. Três controles: chuva, trovões e vento.
+- **Lugares** — quarto, telhado de zinco, barraca, cabana, floresta e beira-mar. Cada um muda o desenho e o jeito que a chuva bate.
+- **Sons** — 13 detalhes (lareira, grilos, sapos, coruja, riacho, ondas, gato, sinos, passarinhos...).
+- **Vou dormir** — a chuva baixa sozinha, os trovões param antes, tela preta com relógio.
+- **Despertador** — amanhecer com passarinhos; se você não acordar, toca o alarme do celular.
+- **Diário do sono** — horas dormidas e como você acordou, nos últimos 7 dias.
+- **Respiração 4-7-8** para desacelerar.
+- **Acordei de madrugada** — um toque e a chuva volta baixinha por 15 minutos.
+- **Sacudir para continuar** — quando a chuva estiver sumindo, sacuda e ganhe mais 15 minutos.
+- **Luz de abajur** — uma luz quente que apaga sozinha.
+- **Hora de dormir por voz** — “OK Google, abrir Hora de Dormir” já começa a tocar a sua escolha.
+- **Tela cheia** e player na tela de bloqueio.
+- **Janela que muda** — gato, vaga-lumes, estrelas cadentes, coruja e aurora chegam conforme as noites.
+
+Funciona sem internet. Todos os sons são gerados no próprio aparelho.
 
 ## APK Android
 
-Baixe e instale:
+`apk/Sereno.apk` — versão 2.2.0, Android 7 ou mais novo.
 
-`apk/Sereno.apk`
+## Compilar
 
-- Nome do app: **Sereno**
-- Pacote: `app.sereno.chuva`
-- Versão: 1.0.5
-- Android 7+ (API 24)
+```
+cd android
+gradle assembleRelease
+```
 
-No celular, permita instalar de fontes desconhecidas e abra o arquivo.
+O app Android usa direto os arquivos da raiz (`index.html`, `css/`, `js/`).
 
 ## Web
 
-Abra `index.html` ou sirva a pasta com qualquer servidor estático.
-
 ```
-python3 -m http.server 8000
+python -m http.server 8000
 ```

@@ -1,11 +1,12 @@
-const CACHE = "sereno-v7";
+const CACHE = "sereno-v10";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/synth.js",
   "./js/audio.js",
-  "./js/visual.js",
+  "./js/scene.js",
   "./manifest.json",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="dormir"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/bedtime"
+        android:shortcutLongLabel="@string/bedtime">
+        <intent
+            android:action="app.sereno.chuva.BEDTIME"
+            android:targetPackage="app.sereno.chuva"
+            android:targetClass="app.sereno.chuva.MainActivity" />
+    </shortcut>
+</shortcuts>
